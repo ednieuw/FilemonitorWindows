@@ -1,5 +1,7 @@
 # MonitorFolder for Windows 10 and 11
 
+## [The manual](Manual.md)
+
 The Windows version of MonitorFolder: it watches a folder, a disk or a network share and logs every
 change in colour. It is a new C# program, not a patch of the 2011-2018 WinForms one: same idea and same
 colours, with the features of the Mac and iOS version, and the Fluent look of Windows 11 (rounded controls,
