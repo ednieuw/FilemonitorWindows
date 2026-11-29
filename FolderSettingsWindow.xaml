@@ -1,0 +1,97 @@
+<Window x:Class="MonitorFolder.FolderSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:MonitorFolder"
+        Title="MonitorFolder" Width="660" Height="620" MinWidth="520" MinHeight="460"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="FolderLabel" Grid.Row="0" TextWrapping="Wrap" Opacity="0.7" Margin="0,0,0,10" />
+
+        <TabControl x:Name="Tabs" Grid.Row="1">
+
+            <!-- Exclude list -->
+            <TabItem Header="{loc:T 'Exclude List'}">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <!-- Text set in code: it holds backslashes, which are an escape character in a markup extension. -->
+                    <TextBlock x:Name="RulesHelp" Grid.Row="0" TextWrapping="Wrap" Opacity="0.8" Margin="0,0,0,8" />
+                    <TextBox x:Name="RulesBox" Grid.Row="1" AcceptsReturn="True" AcceptsTab="False" TextWrapping="NoWrap"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                             FontFamily="Cascadia Mono, Consolas" TextChanged="RulesBox_TextChanged" />
+                    <TextBlock x:Name="CoverWarning" Grid.Row="2" Foreground="OrangeRed" TextWrapping="Wrap" Margin="0,6,0,0"
+                               Visibility="Collapsed"
+                               Text="{loc:T 'These rules cover the whole watched folder, so nothing is reported.'}" />
+                    <StackPanel Grid.Row="3" Margin="0,10,0,0">
+                        <TextBlock Text="{loc:T 'Suggestions'}" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <WrapPanel x:Name="SuggestionPanel" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="{loc:T 'Add Folder…'}" Click="AddFolder_Click" Padding="12,5" />
+                        <Button Content="{loc:T 'Use for New Folders'}" Click="UseAsTemplate_Click" Padding="12,5" Margin="8,0,0,0"
+                                ToolTip="{loc:T 'The exclude list of every folder you watch for the first time starts as this one. Alerts are not copied.'}" />
+                        <TextBlock x:Name="TemplateDone" VerticalAlignment="Center" Margin="10,0,0,0" Opacity="0.7" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Alerts -->
+            <TabItem Header="{loc:T 'Alerts'}">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" TextWrapping="Wrap" Opacity="0.8" Margin="0,0,0,8"
+                               Text="{loc:T 'You get a notification when an event of a chosen kind happens, on a path that contains the text (if any). A rule notifies at most once every 30 seconds; what happens in between arrives as one notification with a count.'}" />
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="AlertRows" />
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="{loc:T 'Add Alert'}" Click="AddAlert_Click" Padding="12,5" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Log to file -->
+            <TabItem Header="{loc:T 'Log to File'}">
+                <StackPanel Margin="12">
+                    <CheckBox x:Name="LogCheck" Content="{loc:T 'Write every event to a file'}" Checked="LogControls_Changed" Unchecked="LogControls_Changed" />
+                    <TextBlock TextWrapping="Wrap" Opacity="0.8" Margin="0,8,0,10"
+                               Text="{loc:T 'One file per day in this folder, named MonitorFolder log &lt;watched folder&gt; &lt;date&gt;. Every event is written, also those the log on screen has dropped or combined. Log files inside the watched folder are left out of the watching.'}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="LogFolderBox" Grid.Column="0" IsReadOnly="True" />
+                        <Button Grid.Column="1" Content="{loc:T 'Choose Folder…'}" Click="LogFolder_Click" Padding="12,5" Margin="8,0,0,0" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="{loc:T 'Format'}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <RadioButton x:Name="CsvRadio" Content="CSV" GroupName="Format" Margin="0,0,16,0" Checked="LogControls_Changed" />
+                        <RadioButton x:Name="TextRadio" Content="{loc:T 'Text'}" GroupName="Format" Checked="LogControls_Changed" />
+                    </StackPanel>
+                    <TextBlock x:Name="LogNote" Opacity="0.7" TextWrapping="Wrap" Margin="0,12,0,0" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="{loc:T 'Done'}" IsDefault="True" Click="Done_Click" Padding="22,6" MinWidth="90" />
+            <Button Content="{loc:T 'Cancel'}" IsCancel="True" Padding="22,6" MinWidth="90" Margin="8,0,0,0" />
+        </StackPanel>
+    </Grid>
+</Window>

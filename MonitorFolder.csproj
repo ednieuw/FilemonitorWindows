@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- .NET 10 is the long-term-support release; it also brings the Fluent theme that gives
+         the app the Windows 11 look and dark mode (ThemeMode in App.xaml).
+         On .NET 9, change this to net9.0-windows (the theme is there too). On .NET 8 change it to
+         net8.0-windows and delete ThemeMode="System" from App.xaml: the app then looks like classic WPF. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only for the notification-area icon (NotifyIcon); every other control is WPF. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <AssemblyName>MonitorFolder</AssemblyName>
+    <RootNamespace>MonitorFolder</RootNamespace>
+    <ApplicationIcon>Assets\MonitorFolder.ico</ApplicationIcon>
+    <Product>MonitorFolder</Product>
+    <Company>EdSoft</Company>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Copyright>EdSoft 2026</Copyright>
+
+    <!-- ThemeMode is marked experimental in WPF. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <!-- Do not nag when the chosen .NET version has reached its end of support. -->
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <!-- English is built in; Dutch lives in Loc.cs. No satellite resource folders. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\MonitorFolder.ico" />
+  </ItemGroup>
+
+</Project>

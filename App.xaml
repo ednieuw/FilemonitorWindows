@@ -1,0 +1,12 @@
+<Application x:Class="MonitorFolder.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="System">
+    <!--
+        ThemeMode="System" is the Fluent theme of Windows 11: rounded controls, the accent colour of
+        the user, and light or dark as set in Windows. It needs .NET 9 or later. Remove the attribute
+        if you build for .NET 8: the app then looks like a classic WPF app but works the same.
+        There is no StartupUri: App.xaml.cs opens the window, because the folder to watch may come
+        from the command line.
+    -->
+</Application>
