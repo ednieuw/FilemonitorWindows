@@ -8,7 +8,7 @@ colours, with the features of the Mac and iOS version, and the Fluent look of Wi
 your accent colour, light or dark).
 
 Version 1.0.0 · .NET 10 · WPF · Windows 10 and 11 · GPL-3.0. The user manual is in [Manual.md](Manual.md).
-
+![Filemonitor W11](Pics/FilemonitorW11.jpg "Filemonitor W11")
 ## Build
 
 You need the .NET SDK, once:
